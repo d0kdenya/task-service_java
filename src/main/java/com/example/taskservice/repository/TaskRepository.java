@@ -1,0 +1,13 @@
+package com.example.taskservice.repository;
+
+import com.example.taskservice.entity.Task;
+import org.springframework.data.jpa.repository.EntityGraph;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.Optional;
+
+public interface TaskRepository extends JpaRepository<Task, Long> {
+
+    @EntityGraph(attributePaths = "assignee")
+    Optional<Task> findWithAssigneeById(Long id);
+}
